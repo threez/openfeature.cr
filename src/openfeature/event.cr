@@ -1,7 +1,10 @@
+require "log"
 require "./types"
 require "./error"
 
 module OpenFeature
+  Log = ::Log.for("openfeature")
+
   enum ProviderEvent
     # The provider has not been initialized.
     NOT_READY
