@@ -16,7 +16,7 @@ module OpenFeature
   end
 
   def self.provider(domain : Domain = DEFAULT_PROVIDER_DOMAIN) : Provider
-    @@providers.fetch(domain, @@providers[DEFAULT_PROVIDER_DOMAIN])
+    @@providers.fetch(domain) { @@providers[DEFAULT_PROVIDER_DOMAIN] }
   end
 
   # The provider API defines interfaces that Provider Authors can use to abstract a
@@ -57,7 +57,7 @@ module OpenFeature
 
     # remove the clinet from the provider
     def remove_client(client : Client)
-      @client.delete(client)
+      @clients.delete(client)
     end
 
     # sets the state and emits an event for it
@@ -68,18 +68,17 @@ module OpenFeature
 
     # emits event to global and client providers registered
     private def emit_event(event : ProviderEvent, details : ProviderEventDetails)
-      if handlers = OpenFeature.handlers.fetch(event, Array(Handler).new)
-        handlers.each do |handler|
-          handler.call(EventDetails.new(@name, details))
-        end
-      end
+      call_handlers(OpenFeature.handlers, event, details)
+      @clients.each { |client| call_handlers(client.handlers, event, details) }
+    end
 
-      @clients.each do |client|
-        if handlers = client.handlers.fetch(event, Array(Handler).new)
-          handlers.each do |handler|
-            handler.call(EventDetails.new(@name, details))
-          end
-        end
+    # A handler that raises must not keep the others from running.
+    private def call_handlers(handlers : Hash(ProviderEvent, Array(Handler)),
+                              event : ProviderEvent, details : ProviderEventDetails) : Nil
+      handlers[event]?.try &.each do |handler|
+        handler.call(EventDetails.new(@name, details))
+      rescue ex
+        Log.error(exception: ex) { "handler for #{event} failed" }
       end
     end
 
