@@ -32,10 +32,10 @@ module OpenFeature
     getter event_metadata : Metadata
 
     def initialize(@flags_changed : Array(String),
-                   @event_metadata : Metadata,
+                   @event_metadata : Metadata = Metadata.new,
                    *,
-                   @message : String?,
-                   @error_code : ErrorCode?)
+                   @message : String? = nil,
+                   @error_code : ErrorCode? = nil)
     end
 
     def initialize
@@ -72,7 +72,7 @@ module OpenFeature
 
     # remove the handler from the client for the given event
     def remove_handler(event : ProviderEvent, &handler : Handler)
-      @handlers[event].delete(handler)
+      @handlers[event]?.try(&.delete(handler))
     end
   end
 
@@ -92,6 +92,6 @@ module OpenFeature
 
   # remove the handler from the global handler list
   def self.remove_handler(event : ProviderEvent, &handler : Handler)
-    @@handlers[event].delete(handler)
+    @@handlers[event]?.try(&.delete(handler))
   end
 end

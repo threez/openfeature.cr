@@ -16,7 +16,7 @@ module OpenFeature
   end
 
   def self.provider(domain : Domain = DEFAULT_PROVIDER_DOMAIN) : Provider
-    @@providers.fetch(domain, @@providers[DEFAULT_PROVIDER_DOMAIN])
+    @@providers.fetch(domain) { @@providers[DEFAULT_PROVIDER_DOMAIN] }
   end
 
   # The provider API defines interfaces that Provider Authors can use to abstract a
@@ -57,7 +57,7 @@ module OpenFeature
 
     # remove the clinet from the provider
     def remove_client(client : Client)
-      @client.delete(client)
+      @clients.delete(client)
     end
 
     # sets the state and emits an event for it

@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `InMemory#flags=`, `Provider#remove_client`, `OpenFeature.add_hook` and
+  `FlagEvaluationDetails.new` with single fields did not compile when called.
+- `OpenFeature.provider` and `OpenFeature.client` raised a `KeyError` for a
+  domain with its own provider when no default provider was set.
+- `remove_handler` raised a `KeyError` for an event without handlers.
+- Hooks were told that number flags are of type `String`.
+
 ## [0.3.1] - 2026-10-11
 
 ### Changed

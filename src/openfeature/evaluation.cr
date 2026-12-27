@@ -156,7 +156,7 @@ module OpenFeature
                    @error_code : ErrorCode? = nil,
                    @error_message : String? = nil,
                    @reason : Reason? = nil,
-                   @flag_metadata : FlagMetadata? = nil)
+                   @flag_metadata : Metadata? = nil)
     end
 
     def initialize(@flag_key : FlagKey, value_type : Type, resolution : ResolutionDetails)

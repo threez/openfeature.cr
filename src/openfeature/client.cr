@@ -86,7 +86,7 @@ module OpenFeature
                        *,
                        context ctx : EvaluationContext? = nil,
                        options : EvaluationOptions? = nil) : FlagEvaluationDetails
-      with_hooks(flag_key, Type::String, default, ctx, options) do |merged_ctx|
+      with_hooks(flag_key, Type::Number, default, ctx, options) do |merged_ctx|
         details = @provider.resolve_number_value(flag_key, default, merged_ctx)
         FlagEvaluationDetails.new(flag_key, Type::Number, details)
       end

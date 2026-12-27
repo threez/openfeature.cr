@@ -6,7 +6,7 @@ require "./client"
 module OpenFeature
   @@hooks = Array(Hook).new
 
-  def self.add_hook(&h : Hook)
+  def self.add_hook(h : Hook)
     @@hooks << h
   end
 
